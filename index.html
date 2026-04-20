@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>Health Analyzer</h2>
+            <form id="healthForm">
+                <label>Age</label>
+                <input type="number" id="age" required>
+                
+                <label>Heart Rate (BPM)</label>
+                <input type="number" id="heartRate" required>
+                
+                <label>Stress Level (1-10)</label>
+                <input type="range" id="stress" min="1" max="10">
+                
+                <button type="submit" id="analyzeBtn">Run Analysis</button>
+            </form>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>Health Metrics Dashboard</h1>
+                <p>Based on Machine Learning Research Analysis</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>Risk Classification</h3>
+                    <p id="classificationResult">Awaiting Data...</p>
+                </div>
+                <div class="card">
+                    <h3>PNN Confidence</h3>
+                    <p id="confidenceScore">0%</p>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <canvas id="healthChart"></canvas>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
